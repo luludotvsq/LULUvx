@@ -1,0 +1,27 @@
+# Workspace outputs
+/dist/
+/legacy-dist/
+/poc-output/
+/scratch/
+/tmp/
+
+# Local toolchains and package caches
+/.dotnet/
+/.tools/
+/bundled-runtime/
+/.repo-backup/
+
+# Root-local editor and app state
+/.vs/
+/.idea/
+/.vscode/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.temp
+
+# OS junk
+Thumbs.db
+Desktop.ini

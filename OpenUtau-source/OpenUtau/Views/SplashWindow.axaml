@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="420" Height="260"
+        x:Class="OpenUtau.App.Views.SplashWindow"
+        Title="LULUvx"
+        Icon="/Assets/luluvx.ico"
+        CanResize="False"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        ExtendClientAreaToDecorationsHint="True"
+        SystemDecorations="BorderOnly"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Margin="20,20,20,34">
+      <Border Width="148" Height="148" CornerRadius="18" ClipToBounds="True">
+        <Image Width="148" Height="148"
+               Stretch="UniformToFill"
+               Source="/Assets/LULUvx.png"/>
+      </Border>
+      <TextBlock HorizontalAlignment="Center"
+                 FontSize="22"
+                 FontWeight="SemiBold"
+                 Text="LULUvx"/>
+    </StackPanel>
+    <ProgressBar VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
+           IsIndeterminate="True"/>
+  </Grid>
+</Window>

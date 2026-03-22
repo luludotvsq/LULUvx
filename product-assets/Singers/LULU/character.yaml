@@ -1,0 +1,10 @@
+text_file_encoding: utf-8
+portrait: portrait.jpg
+portrait_opacity: 0.67
+portrait_height: 0
+subbanks:
+- color: ""
+  prefix: ""
+  suffix: ""
+  tone_ranges:
+  - C1-B7

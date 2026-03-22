@@ -1,0 +1,8 @@
+{
+  "RecentSingers": [
+    "LULU"
+  ],
+  "SingerPhonemizers": {
+    "LULU": "LULUvx.Core.DefaultPhonemizer"
+  }
+}

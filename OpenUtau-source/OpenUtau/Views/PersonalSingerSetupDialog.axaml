@@ -1,0 +1,195 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:OpenUtau.App.ViewModels"
+        x:Class="OpenUtau.App.Views.PersonalSingerSetupDialog"
+        mc:Ignorable="d"
+        Width="760"
+        Height="540"
+        MinWidth="720"
+        MinHeight="520"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/luluvx.ico"
+        Title="{DynamicResource onboarding.title}">
+  <Design.DataContext>
+    <vm:PersonalSingerSetupViewModel />
+  </Design.DataContext>
+  <Carousel SelectedIndex="{Binding Step}" Margin="{Binding $parent.WindowDecorationMargin}">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{DynamicResource onboarding.choice.title}" FontSize="26" FontWeight="Bold"/>
+        <TextBlock Text="{DynamicResource onboarding.choice.description}" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1" Margin="0,24,0,0" ColumnDefinitions="*,*">
+        <Border Margin="0,0,8,0" Padding="20" CornerRadius="12" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{DynamicResource onboarding.choice.use.title}" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Text="{DynamicResource onboarding.choice.use.description}" TextWrapping="Wrap"/>
+            <Button HorizontalAlignment="Left" Click="OnUseLuluNow" Content="{DynamicResource onboarding.choice.use.action}"/>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Margin="8,0,0,0" Padding="20" CornerRadius="12" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{DynamicResource onboarding.choice.build.title}" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Text="{DynamicResource onboarding.choice.build.description}" TextWrapping="Wrap"/>
+            <Button HorizontalAlignment="Left" Click="OnBeginBuild" Content="{DynamicResource onboarding.choice.build.action}"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Grid.Row="2" Padding="16" CornerRadius="10" BorderThickness="1"
+              Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}"
+              IsVisible="{Binding HasLatestSession}">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{Binding LatestSessionTitle}" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding LatestSessionDescription}" TextWrapping="Wrap"/>
+          </StackPanel>
+          <Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Click="OnResumeLatest" Content="{DynamicResource onboarding.choice.resume.action}"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{DynamicResource onboarding.build.title}" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="{DynamicResource onboarding.build.description}" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" Margin="0,24,0,0" Spacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{DynamicResource onboarding.build.name}"/>
+          <TextBox Text="{Binding SingerName}" Watermark="{DynamicResource onboarding.build.name.placeholder}"/>
+        </StackPanel>
+
+        <Border x:Name="VoiceSampleDropZone"
+                Padding="14" CornerRadius="10" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}"
+                DragDrop.AllowDrop="True">
+          <StackPanel Spacing="6">
+            <TextBlock Text="{DynamicResource onboarding.build.source}"/>
+            <TextBox Text="{Binding VoiceInputPath}" Watermark="{DynamicResource onboarding.build.source.placeholder}"/>
+            <WrapPanel Margin="-4,0,0,0">
+              <Button Margin="4,0,0,0" Click="OnBrowseVoiceFile" Content="{DynamicResource onboarding.build.source.file}"/>
+              <Button Margin="4,0,0,0" Click="OnBrowseVoiceFolder" Content="{DynamicResource onboarding.build.source.folder}"/>
+            </WrapPanel>
+            <TextBlock Text="{DynamicResource onboarding.build.source.drop}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <Border Padding="16" CornerRadius="10" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}">
+          <StackPanel Spacing="6">
+            <TextBlock Text="{Binding ValidationTitle}" FontSize="15" FontWeight="SemiBold" IsVisible="{Binding HasValidationResult}"/>
+            <TextBlock Text="{Binding ValidationMessage}" TextWrapping="Wrap" IsVisible="{Binding HasValidationResult}"/>
+            <TextBlock Text="{DynamicResource onboarding.build.hint}" TextWrapping="Wrap" IsVisible="{Binding ShowValidationHint}"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,24,0,0">
+        <Button Click="OnBack" Content="{DynamicResource onboarding.back}"/>
+        <Button Grid.Column="2" Click="OnValidateAndSave" Content="{DynamicResource onboarding.build.validate}"/>
+      </Grid>
+    </Grid>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{Binding StatusTitle}" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="{Binding StatusDescription}" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1" Margin="0,24,0,0" ColumnDefinitions="*,*">
+        <Border Margin="0,0,8,0" Padding="16" CornerRadius="10" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{DynamicResource onboarding.status.summary}" FontSize="16" FontWeight="SemiBold"/>
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Text="{DynamicResource onboarding.status.name}" FontWeight="SemiBold"/>
+              <TextBlock Grid.Column="1" Margin="12,0,0,0" Text="{Binding SingerName}" TextWrapping="Wrap"/>
+
+              <TextBlock Grid.Row="1" Margin="0,8,0,0" Text="{DynamicResource onboarding.status.source}" FontWeight="SemiBold"/>
+              <TextBlock Grid.Row="1" Grid.Column="1" Margin="12,8,0,0" Text="{Binding VoiceInputPath}" TextWrapping="Wrap"/>
+
+              <TextBlock Grid.Row="2" Margin="0,8,0,0" Text="{DynamicResource onboarding.status.current}" FontWeight="SemiBold"/>
+              <TextBlock Grid.Row="2" Grid.Column="1" Margin="12,8,0,0" Text="{Binding CurrentCheckpointDisplay}" TextWrapping="Wrap"/>
+            </Grid>
+            <TextBlock Text="{Binding LastError}" TextWrapping="Wrap" IsVisible="{Binding HasLastError}"/>
+            <TextBlock Text="{Binding WorkingStatus}" TextWrapping="Wrap" IsVisible="{Binding IsWorking}"/>
+            <Separator/>
+            <TextBlock Text="{Binding RuntimeStatusTitle}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding RuntimeStatusDescription}" TextWrapping="Wrap"/>
+            <Separator/>
+            <TextBlock Text="{DynamicResource onboarding.status.nextstep}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding NextActionTitle}" FontWeight="SemiBold" IsVisible="{Binding HasNextAction}"/>
+            <TextBlock Text="{Binding NextActionDescription}" TextWrapping="Wrap" IsVisible="{Binding HasNextAction}"/>
+            <WrapPanel Margin="-4,0,0,0">
+              <Button Margin="4,0,0,0" Click="OnRefreshRuntimeStatus" Content="{DynamicResource onboarding.status.runtime.refresh}"/>
+              <Button Margin="4,0,0,0" Click="OnToggleRuntimeDetails" Content="{Binding RuntimeDetailsButtonText}" IsVisible="{Binding HasRuntimeDiagnostics}"/>
+              <Button Margin="4,0,0,0" Click="OnOpenRuntimeFolder" Content="{DynamicResource onboarding.status.runtime.open}" IsVisible="{Binding CanOpenRuntimeFolder}"/>
+              <Button Margin="4,0,0,0" Click="OnOpenDependencyFolder" Content="{DynamicResource onboarding.status.dependencies.open}" IsVisible="{Binding CanOpenDependencyFolder}"/>
+              <Button Margin="4,0,0,0" Click="OnRunNextStep" Content="{Binding NextActionButtonText}" IsVisible="{Binding HasNextAction}" IsEnabled="{Binding CanRunNextAction}"/>
+              <Button Margin="4,0,0,0" Click="OnCancelCurrentWork" Content="{DynamicResource onboarding.status.cancel}" IsVisible="{Binding IsWorking}" IsEnabled="{Binding CanCancelWork}"/>
+              <Button Margin="4,0,0,0" Click="OnOpenSessionFolder" Content="{DynamicResource onboarding.status.session.open}" IsVisible="{Binding CanOpenSessionFolder}"/>
+              <Button Margin="4,0,0,0" Click="OnOpenInstalledSingerFolder" Content="{DynamicResource onboarding.status.package.open}" IsVisible="{Binding CanOpenInstalledSingerFolder}"/>
+              <Button Margin="4,0,0,0" Click="OnStartComposing" Content="{DynamicResource onboarding.finish.compose}" IsVisible="{Binding CanStartComposing}"/>
+            </WrapPanel>
+            <StackPanel Spacing="8" IsVisible="{Binding ShowRuntimeDiagnostics}">
+              <ItemsControl ItemsSource="{Binding RuntimeComponents}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PersonalSingerRuntimeComponentViewModel">
+                    <Border Padding="10" Margin="0,0,0,6" CornerRadius="8" BorderThickness="1"
+                            Background="{DynamicResource ThemeBorderLowBrush}" BorderBrush="{DynamicResource TickLineBrush}">
+                      <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                          <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                          <TextBlock Text="{Binding StateLabel}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Detail}" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Text="{Binding RuntimeStatusDetails}" TextWrapping="Wrap" IsVisible="{Binding HasRuntimeStatusDetails}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Margin="8,0,0,0" Padding="16" CornerRadius="10" BorderThickness="1"
+                Background="{DynamicResource TickLineBrushLow}" BorderBrush="{DynamicResource TickLineBrush}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{DynamicResource onboarding.status.checkpoints}" FontSize="16" FontWeight="SemiBold"/>
+            <ItemsControl ItemsSource="{Binding Checkpoints}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PersonalSingerCheckpointViewModel">
+                  <Border Padding="10" Margin="0,0,0,8" CornerRadius="8" BorderThickness="1"
+                          Background="{DynamicResource ThemeBorderLowBrush}" BorderBrush="{DynamicResource TickLineBrush}">
+                    <StackPanel Spacing="4">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding StateLabel}" IsVisible="{Binding HasStateLabel}"/>
+                      </StackPanel>
+                      <TextBlock Text="{Binding Detail}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,24,0,0">
+        <Button Click="OnBack" Content="{DynamicResource onboarding.back}"/>
+        <Button Grid.Column="2" Click="OnCloseWizard" Content="{Binding CloseActionText}"/>
+      </Grid>
+    </Grid>
+  </Carousel>
+</Window>

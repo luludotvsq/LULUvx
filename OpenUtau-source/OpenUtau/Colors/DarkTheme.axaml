@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <system:Boolean x:Key="IsDarkMode">true</system:Boolean>
+  
+  <Color x:Key="BackgroundColor">#241D30</Color>
+  <Color x:Key="BackgroundColorPointerOver">#342A43</Color>
+  <Color x:Key="BackgroundColorPressed">#453559</Color>
+  <Color x:Key="BackgroundColorDisabled">#2D2439</Color>
+
+  <Color x:Key="ForegroundColor">#F3EDF9</Color>
+  <Color x:Key="ForegroundColorPointerOver">#FFFFFF</Color>
+  <Color x:Key="ForegroundColorPressed">#FFFFFF</Color>
+  <Color x:Key="ForegroundColorDisabled">#BAAFCD</Color>
+
+  <Color x:Key="BorderColor">#6B5C86</Color>
+  <Color x:Key="BorderColorPointerOver">#9B89BE</Color>
+
+  <Color x:Key="SystemAccentColor">#B093F0</Color>
+  <!-- PointerOver -->
+  <Color x:Key="SystemAccentColorLight1">#D8C9FB</Color>
+  <!-- Pressed -->
+  <Color x:Key="SystemAccentColorDark1">#8A72D8</Color>
+
+  <Color x:Key="NeutralAccentColor">#8E7DA7</Color>
+  <Color x:Key="NeutralAccentColorPointerOver">#A391C0</Color>
+  <Color x:Key="AccentColor1">#B093F0</Color>
+  <Color x:Key="AccentColor2">#ED96A6</Color>
+  <Color x:Key="AccentColor3">#D86D91</Color>
+
+  <Color x:Key="TickLineColor">#5B4C75</Color>
+  <Color x:Key="BarNumberColor">#D9CFE9</Color>
+  <Color x:Key="FinalPitchColor">#DDD2EC</Color>
+  <Color x:Key="TrackBackgroundAltColor">#30263F</Color>
+  
+  <Color x:Key="WarningColor">#433519</Color>
+
+  <!--Keyboard Background-->
+  <Color x:Key="WhiteKeyColorLeft">#D27FB4</Color>
+  <Color x:Key="WhiteKeyColorRight">#ED96A6</Color>
+  <Color x:Key="WhiteKeyNameColor">#FFFFFF</Color>
+
+  <Color x:Key="CenterKeyColorLeft">#9E85DB</Color>
+  <Color x:Key="CenterKeyColorRight">#D8C9FB</Color>
+  <Color x:Key="CenterKeyNameColor">#FFF1F7</Color>
+
+  <Color x:Key="BlackKeyColorLeft">Transparent</Color>
+  <Color x:Key="BlackKeyColorRight">Transparent</Color>
+  <Color x:Key="BlackKeyNameColor">#FFFFFF</Color>
+</ResourceDictionary>
