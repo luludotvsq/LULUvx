@@ -1,24 +1,14 @@
 # LULUvx
 
-<p align="center">
-  <img src="legacy-assets/luluvx-icon-test.png" alt="LULUvx app artwork" width="240">
-</p>
+![LULUvx app artwork](OpenUtau-source/OpenUtau/Assets/LULUvx.png)
 
-`LULUvx` is a desktop singing voice studio built around `LULU`, guided onboarding, and one-click personal singer setup.
+`LULUvx` is a free desktop vocal synth studio that lets users create songs with `LULU`'s voice (UTAU voicebank), as well as train their own voice(s) into RVC voice model(s) and custom UTAU voicebank(s).
 
 ## Download for Windows
 
 - [Download LULUvx installer (Google Drive)](https://drive.google.com/file/d/1MMdx7ijbhCFxan2W0GlBKA6eIHATVIaU/view?usp=sharing)
 
 GitHub is the public home for the source code, release notes, and project docs. The Windows installer is linked here and on the GitHub release page.
-
-## What the installer includes
-
-- built-in `LULU`
-- `default.luluvx`
-- guided onboarding inside the app
-- bundled singer-training runtime
-- the shipped `Starstruck` demo stems
 
 ## Windows install
 
